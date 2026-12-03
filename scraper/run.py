@@ -36,12 +36,30 @@ SOURCES = {
 }
 
 
+def _read_saved(path: Path) -> tuple[list, float | None]:
+    """Saved results are {"saved": unix_time, "gigs": [...]}; older files were a bare list."""
+    try:
+        data = json.loads(path.read_text())
+    except Exception:
+        return [], None
+    if isinstance(data, dict):
+        return data.get("gigs") or [], data.get("saved")
+    return data if isinstance(data, list) else [], None
+
+
 def _load_gigs(path: Path) -> list[Gig]:
+    """Read a saved run back. A bad entry is skipped, never allowed to stop the scan."""
     out = []
-    for d in json.loads(path.read_text()):
-        d = dict(d)
-        d["sources"] = [Source(**s) for s in d.get("sources", [])]
-        out.append(Gig(**{k: v for k, v in d.items() if k in Gig.__dataclass_fields__}))
+    rows, _ = _read_saved(path)
+    for d in rows:
+        try:
+            d = dict(d)
+            if not d.get("date") or not d.get("title") or not d.get("venue"):
+                continue
+            d["sources"] = [Source(**s) for s in d.get("sources", [])]
+            out.append(Gig(**{k: v for k, v in d.items() if k in Gig.__dataclass_fields__}))
+        except Exception:
+            continue
     return out
 
 
@@ -82,11 +100,14 @@ def main(argv=None) -> int:
         except Exception as e:      # one broken site must not stop the run
             log.exception("%s failed", key)
             gigs, err = [], f"{type(e).__name__}: {e}"
+        gigs = [g for g in gigs if g.date and (g.title or "").strip() and (g.venue or "").strip()]
         used_fallback = False
-        fresh_enough = last_good.exists() and (time.time() - last_good.stat().st_mtime) < 3 * 86400
+        # age comes from inside the file: on GitHub every checkout gives files a new timestamp
+        _, saved_at = _read_saved(last_good) if last_good.exists() else ([], None)
+        fresh_enough = bool(saved_at) and (time.time() - saved_at) < 3 * 86400
         prev = [g for g in _load_gigs(last_good) if (g.end_date or g.date) >= today.isoformat()] if fresh_enough else []
         if gigs and len(gigs) >= 0.6 * len(prev):
-            last_good.write_text(json.dumps([g.to_dict() for g in gigs], ensure_ascii=False))
+            last_good.write_text(json.dumps({"saved": time.time(), "gigs": [g.to_dict() for g in gigs]}, ensure_ascii=False))
         elif gigs and prev:
             # a partial read (a page failed): keep the previous run's gigs beyond the dates we got
             reach = max(g.date for g in gigs)

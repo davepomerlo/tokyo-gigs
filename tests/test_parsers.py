@@ -233,6 +233,20 @@ class Genres(unittest.TestCase):
         self.assertIn("Pop & Idol", bucket_tags(["Idol"]))
 
 
+
+class SavedResults(unittest.TestCase):
+    def test_bad_saved_entry_is_skipped(self):
+        import json, tempfile
+        from scraper.run import _load_gigs
+        rows = [{"date": "2026-12-12", "venue": "NHK Hall", "sources": [{"name": "Concert Square", "url": "u"}]},
+                {"date": "2026-12-13", "venue": "NHK Hall", "title": "N-Kyo", "sources": [{"name": "Concert Square", "url": "u"}]},
+                {"nonsense": 1}]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(rows, f)
+        gigs = _load_gigs(Path(f.name))
+        self.assertEqual([g.title for g in gigs], ["N-Kyo"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

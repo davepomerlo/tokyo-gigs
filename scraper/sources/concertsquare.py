@@ -54,6 +54,8 @@ def parse(html: str) -> list[Gig]:
         link = title.find("a")
         url = BASE + link["href"] if link and link.get("href", "").startswith("/") else BASE
         name = nfkc(title.get_text(" ", strip=True))
+        if not name:
+            continue
         venue = nfkc(hall.get_text(" ", strip=True)) if hall else "Venue tbc"
         v_en, v_ja = to_english(venue)
         out.append(Gig(date=f"{yr.group(0)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}", title=name,
