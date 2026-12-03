@@ -50,6 +50,7 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=str(ROOT / "config.json"))
     ap.add_argument("--only", help="comma list of sources to run")
     ap.add_argument("--days", type=int, help="override days_ahead")
+    ap.add_argument("--today", help="pretend today is YYYY-MM-DD (tests)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
@@ -58,7 +59,7 @@ def main(argv=None) -> int:
     cfg = json.loads(Path(args.config).read_text())
     if args.days:
         cfg["days_ahead"] = args.days
-    today = datetime.now(JST).date()
+    today = date.fromisoformat(args.today) if args.today else datetime.now(JST).date()
     cfg["today"] = today
     cfg.setdefault("cache_dir", str(ROOT / "data" / "cache"))
     cache_dir = Path(cfg["cache_dir"])

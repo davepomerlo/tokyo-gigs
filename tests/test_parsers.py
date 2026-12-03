@@ -254,10 +254,10 @@ class RunFallback(unittest.TestCase):
             try:
                 run.ROOT = Path(tmp)
                 run.Http = make_sample.FixtureHttp
-                run.main(["--config", str(cfgp)])
+                run.main(["--config", str(cfgp), "--today", "2026-10-17"])
                 good = json.loads((Path(tmp) / "docs/data/gigs.json").read_text())["gigs"]
                 run.Http = Broken
-                run.main(["--config", str(cfgp)])
+                run.main(["--config", str(cfgp), "--today", "2026-10-17"])
                 meta = json.loads((Path(tmp) / "docs/data/meta.json").read_text())
                 again = json.loads((Path(tmp) / "docs/data/gigs.json").read_text())["gigs"]
             finally:
