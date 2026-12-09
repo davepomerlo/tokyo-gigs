@@ -1,34 +1,35 @@
 {
-  "generated": "2026-12-08T15:51+09:00",
-  "total_listings": 1464,
-  "after_merge": 1363,
-  "requests": 117,
+  "generated": "2026-12-09T13:46+09:00",
+  "total_listings": 1442,
+  "after_merge": 1340,
+  "requests": 118,
   "sources": {
     "tokyogigguide": {
       "name": "Tokyo Gig Guide",
-      "gigs": 200,
-      "seconds": 378.9,
+      "gigs": 219,
+      "seconds": 481.2,
       "error": null,
       "used_previous_results": false,
       "notes": [
         "page 1: 50 gigs",
         "page 2: 50 gigs",
         "page 3: 50 gigs",
-        "page 4: 50 gigs"
+        "page 4: 50 gigs",
+        "page 5: 25 gigs"
       ]
     },
     "tokyodross": {
       "name": "Tokyo Dross",
-      "gigs": 152,
-      "seconds": 0.7,
+      "gigs": 150,
+      "seconds": 0.8,
       "error": null,
       "used_previous_results": false,
       "notes": null
     },
     "songkick": {
       "name": "Songkick",
-      "gigs": 137,
-      "seconds": 40.9,
+      "gigs": 134,
+      "seconds": 41.0,
       "error": null,
       "used_previous_results": false,
       "notes": null
@@ -43,8 +44,8 @@
     },
     "venues": {
       "name": "Venue websites",
-      "gigs": 579,
-      "seconds": 166.3,
+      "gigs": 575,
+      "seconds": 165.4,
       "error": null,
       "used_previous_results": false,
       "notes": null
@@ -52,15 +53,15 @@
     "clubberia": {
       "name": "Clubberia",
       "gigs": 75,
-      "seconds": 9.2,
+      "seconds": 8.8,
       "error": null,
       "used_previous_results": false,
       "notes": null
     },
     "concertsquare": {
       "name": "Concert Square",
-      "gigs": 399,
-      "seconds": 66.5,
+      "gigs": 384,
+      "seconds": 67.0,
       "error": null,
       "used_previous_results": false,
       "notes": null
@@ -68,7 +69,7 @@
     "reggaelife": {
       "name": "Reggae Life",
       "gigs": 19,
-      "seconds": 1.3,
+      "seconds": 1.2,
       "error": null,
       "used_previous_results": false,
       "notes": null
