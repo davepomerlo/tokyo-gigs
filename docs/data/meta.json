@@ -1,31 +1,34 @@
 {
-  "generated": "2026-12-17T10:22+09:00",
-  "total_listings": 1387,
-  "after_merge": 1294,
-  "requests": 115,
+  "generated": "2026-12-18T08:32+09:00",
+  "total_listings": 1373,
+  "after_merge": 1280,
+  "requests": 118,
   "sources": {
     "tokyogigguide": {
       "name": "Tokyo Gig Guide",
-      "gigs": 186,
-      "seconds": 0.4,
+      "gigs": 189,
+      "seconds": 375.4,
       "error": null,
-      "used_previous_results": true,
+      "used_previous_results": false,
       "notes": [
-        "page 1: 0 gigs (status 200, None)"
+        "page 1: 50 gigs",
+        "page 2: 50 gigs",
+        "page 3: 50 gigs",
+        "page 4: 50 gigs"
       ]
     },
     "tokyodross": {
       "name": "Tokyo Dross",
-      "gigs": 175,
-      "seconds": 0.7,
+      "gigs": 172,
+      "seconds": 0.6,
       "error": null,
       "used_previous_results": false,
       "notes": null
     },
     "songkick": {
       "name": "Songkick",
-      "gigs": 136,
-      "seconds": 41.0,
+      "gigs": 137,
+      "seconds": 41.1,
       "error": null,
       "used_previous_results": false,
       "notes": null
@@ -40,32 +43,32 @@
     },
     "venues": {
       "name": "Venue websites",
-      "gigs": 503,
-      "seconds": 159.9,
+      "gigs": 484,
+      "seconds": 164.2,
       "error": null,
       "used_previous_results": false,
       "notes": null
     },
     "clubberia": {
       "name": "Clubberia",
-      "gigs": 76,
-      "seconds": 8.4,
+      "gigs": 75,
+      "seconds": 8.8,
       "error": null,
       "used_previous_results": false,
       "notes": null
     },
     "concertsquare": {
       "name": "Concert Square",
-      "gigs": 382,
-      "seconds": 68.3,
+      "gigs": 391,
+      "seconds": 68.6,
       "error": null,
       "used_previous_results": false,
       "notes": null
     },
     "reggaelife": {
       "name": "Reggae Life",
-      "gigs": 25,
-      "seconds": 1.1,
+      "gigs": 24,
+      "seconds": 1.2,
       "error": null,
       "used_previous_results": false,
       "notes": null
